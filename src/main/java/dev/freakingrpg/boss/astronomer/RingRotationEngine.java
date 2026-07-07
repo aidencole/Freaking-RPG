@@ -4,25 +4,23 @@ import dev.freakingrpg.FreakingRpgPlugin;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 
+/**
+ * Ring rotation is disabled for now — rotating the floor caused void-sync issues
+ * and made the arena unreadable. Rings are tracked for future phase work only.
+ */
 public final class RingRotationEngine {
 
-    private final FreakingRpgPlugin plugin;
     private final Location center;
     private final List<ArenaRing> rings = new ArrayList<>();
-    private boolean enabled;
-    private double rotationBoost;
 
     public RingRotationEngine(FreakingRpgPlugin plugin, Location center, double arenaRadius) {
-        this.plugin = plugin;
         this.center = center.clone();
         double third = arenaRadius / 3.0;
-        rings.add(new ArenaRing("outer", third * 2.0, arenaRadius, 0.004));
-        rings.add(new ArenaRing("middle", third, third * 2.0, -0.006));
-        rings.add(new ArenaRing("inner", 4.0, third, 0.008));
+        rings.add(new ArenaRing("outer", third * 2.0, arenaRadius, 0.0));
+        rings.add(new ArenaRing("middle", third, third * 2.0, 0.0));
+        rings.add(new ArenaRing("inner", 4.0, third, 0.0));
     }
 
     public List<ArenaRing> rings() {
@@ -30,97 +28,15 @@ public final class RingRotationEngine {
     }
 
     public void buildVisuals() {
-        // Ring boundaries are shown on the real floor blocks + particle trails only.
     }
 
     public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
     }
 
     public void setRotationBoost(double rotationBoost) {
-        this.rotationBoost = rotationBoost;
     }
 
     public void tick(List<Player> players) {
-        if (!enabled) {
-            return;
-        }
-
-        for (ArenaRing ring : rings) {
-            double boost = 1.0 + rotationBoost;
-            if (!ring.locked()) {
-                ring.tick(boost);
-            }
-            spawnRingParticles(ring);
-        }
-
-        rotatePlayers(players);
-    }
-
-    private void rotatePlayers(List<Player> players) {
-        for (Player player : players) {
-            if (player.isDead()) {
-                continue;
-            }
-
-            double dx = player.getLocation().getX() - center.getX();
-            double dz = player.getLocation().getZ() - center.getZ();
-            double distance = Math.hypot(dx, dz);
-            if (distance < 3.0) {
-                continue;
-            }
-
-            ArenaRing ring = ringFor(distance);
-            if (ring == null || ring.locked()) {
-                continue;
-            }
-
-            double delta = ring.angularVelocity() * (1.0 + rotationBoost);
-            double angle = Math.atan2(dz, dx) + delta;
-            double y = player.getLocation().getY();
-            Location next = new Location(
-                center.getWorld(),
-                center.getX() + Math.cos(angle) * distance,
-                y,
-                center.getZ() + Math.sin(angle) * distance,
-                player.getLocation().getYaw(),
-                player.getLocation().getPitch()
-            );
-            player.teleport(next);
-        }
-    }
-
-    private ArenaRing ringFor(double distance) {
-        for (ArenaRing ring : rings) {
-            if (ring.contains(distance)) {
-                return ring;
-            }
-        }
-        return null;
-    }
-
-    private void spawnRingParticles(ArenaRing ring) {
-        World world = center.getWorld();
-        if (world == null) {
-            return;
-        }
-
-        double radius = (ring.innerRadius() + ring.outerRadius()) / 2.0;
-        double floorY = center.getY() - 1.0;
-        for (int i = 0; i < 12; i++) {
-            double angle = ring.angleRadians() + (Math.PI * 2 * i) / 12;
-            world.spawnParticle(
-                Particle.END_ROD,
-                center.getX() + Math.cos(angle) * radius,
-                floorY + 1.05,
-                center.getZ() + Math.sin(angle) * radius,
-                1,
-                0,
-                0,
-                0,
-                0
-            );
-        }
     }
 
     public void shutdown() {

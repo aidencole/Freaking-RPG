@@ -102,9 +102,9 @@ Celestial guardian encounter — arena-as-boss with rotating rings and gravity s
 /frpg boss spawn astronomer
 ```
 
-After `git pull`, always **`.\gradlew.bat clean build runServer`** so `run/plugins` gets the latest JAR. On enable the console should log `astronomer arena + HP clamp`. If you see `Health value (2500.0)`, the old plugin is still loaded — delete `run\plugins\FreakingRPG-0.1.0-SNAPSHOT.jar` and rebuild.
+After `git pull`, always **`.\gradlew.bat clean build runServer`** so `run/plugins` gets the latest JAR. On enable the console should log `overworld observatory arena, no ring rotation`.
 
-This **teleports you** to the void world `frpg_observatory` and builds a circular three-ring platform (quartz / deepslate / polished deepslate) with telescope props. You do **not** need a flat overworld spot — spawning *is* entering the arena.
+This **builds a circular observatory platform** (quartz / deepslate / polished deepslate rings + sea lanterns + telescope) **under you in your current world**. Stand on flat ground or grass — the arena replaces blocks in a 36-block radius. Ring rotation is disabled for now.
 
 If spawn fails, check the server console; HP is capped at **1024** (Minecraft limit).
 
@@ -116,7 +116,7 @@ If spawn fails, check the server console; HP is capped at **1024** (Minecraft li
 | Celestial Orrery | 35–12% | Sky constellation attacks; telescope arena lights up |
 | Unbound Cosmos | 12–0% | Random gravity every 15s; all attacks |
 
-**Core systems:** `RingRotationEngine` (3 concentric rings), `GravityField` (Inception-style pulls), `ObservatoryArena` (telescope + gears), 8 bespoke attacks.
+**Core systems:** `GravityField` (Inception-style pulls), `ObservatoryArena`, 8 bespoke attacks. Ring rotation is disabled until arena sync is solid.
 
 Dev arena is **36 blocks** radius (production target ~120 blocks / 400 ft). ModelEngine body still TBD — currently an Illusioner placeholder at 2.2× scale.
 

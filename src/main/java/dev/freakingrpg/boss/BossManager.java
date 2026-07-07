@@ -103,7 +103,6 @@ public final class BossManager {
     private void attachAstronomerEncounter(BossInstance instance, Location center, double arenaRadius) {
         ObservatoryArena arena = ObservatoryArena.build(plugin, center, arenaRadius);
         RingRotationEngine rings = new RingRotationEngine(plugin, center, arenaRadius);
-        rings.buildVisuals();
         GravityField gravity = new GravityField(plugin);
         instance.attachEncounter(new AstronomerEncounter(plugin, arena, rings, gravity));
     }

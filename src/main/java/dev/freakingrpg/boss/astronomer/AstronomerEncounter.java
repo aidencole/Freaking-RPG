@@ -3,8 +3,8 @@ package dev.freakingrpg.boss.astronomer;
 import dev.freakingrpg.FreakingRpgPlugin;
 import dev.freakingrpg.boss.BossContext;
 import dev.freakingrpg.boss.encounter.BossEncounter;
-import java.util.Random;
 import java.util.Optional;
+import java.util.Random;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Sound;
@@ -53,7 +53,6 @@ public final class AstronomerEncounter implements BossEncounter {
 
     @Override
     public void onStart(BossContext context) {
-        rings.setEnabled(true);
         context.playersInArena().forEach(player ->
             player.sendMessage(Component.text(
                 "The Astronomer regards you with ancient disappointment.",
@@ -68,7 +67,6 @@ public final class AstronomerEncounter implements BossEncounter {
     public void onTick(BossContext context) {
         tick++;
         arena.tickScenery(tick);
-        rings.tick(context.playersInArena());
         gravity.tick(context.playersInArena());
 
         if (phaseIndex >= 1 && !gravity.isTelegraphing()) {
@@ -102,37 +100,26 @@ public final class AstronomerEncounter implements BossEncounter {
     }
 
     private void applyEquilibrium() {
-        rings.setRotationBoost(0);
         gravity.setImmediate(GravityAlignment.NORMAL);
         gravityTimer = 600;
     }
 
     private void applyGravityRotationPhase(BossContext context) {
         context.instance().bossBar().setTitle(Component.text("Gravity Rotation", NamedTextColor.AQUA));
-        rings.setRotationBoost(0.4);
         gravityTimer = 600;
         triggerGravityShift();
     }
 
     private void applyFracturedFloor() {
-        rings.setRotationBoost(0.8);
-        rings.rings().get(0).setAngularVelocity(0.009);
-        rings.rings().get(1).setAngularVelocity(-0.013);
-        rings.rings().get(2).setAngularVelocity(0.016);
-        rings.rings().get(1).setTiltRadians(0.25);
-        rings.rings().get(0).setLocked(false);
-        rings.rings().get(2).setLocked(false);
         gravityTimer = 500;
     }
 
     private void applyCelestialOrrery(BossContext context) {
         context.entity().getWorld().playSound(arena.center(), Sound.BLOCK_END_PORTAL_SPAWN, 0.8f, 0.7f);
-        rings.setRotationBoost(1.0);
         gravityTimer = 450;
     }
 
     private void applyUnboundCosmos() {
-        rings.setRotationBoost(1.4);
         gravityTimer = 300;
         triggerGravityShift();
     }

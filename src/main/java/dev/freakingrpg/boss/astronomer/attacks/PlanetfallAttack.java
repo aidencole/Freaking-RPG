@@ -3,7 +3,6 @@ package dev.freakingrpg.boss.astronomer.attacks;
 import dev.freakingrpg.boss.AbstractBossAttack;
 import dev.freakingrpg.boss.BossContext;
 import dev.freakingrpg.boss.TelegraphHelper;
-import dev.freakingrpg.vfx.effects.ImpactCraterEffect;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -52,7 +51,8 @@ public final class PlanetfallAttack extends AbstractBossAttack {
     public void onExecuteStart(BossContext context) {
         for (Location site : impactSites) {
             site.getWorld().playSound(site, Sound.ENTITY_GENERIC_EXPLODE, 0.9f, 0.5f);
-            ImpactCraterEffect.burst(context.plugin(), site, 4.5, 14);
+            site.getWorld().spawnParticle(Particle.EXPLOSION, site, 2, 1.5, 0.2, 1.5, 0);
+            site.getWorld().spawnParticle(Particle.BLOCK, site, 30, 2.0, 0.3, 2.0, 0.1, site.getBlock().getBlockData());
         }
     }
 

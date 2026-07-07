@@ -67,7 +67,7 @@ public final class ObservatoryPlatformBuilder {
 
     private static void place(List<Block> placed, World world, int x, int y, int z, Material material) {
         Block block = world.getBlockAt(x, y, z);
-        block.setType(material, false);
+        block.setType(material, true);
         placed.add(block);
     }
 

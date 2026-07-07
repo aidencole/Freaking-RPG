@@ -41,7 +41,7 @@ public final class FrpgCommand implements CommandExecutor, TabCompleter {
     private void sendHelp(CommandSender sender) {
         sender.sendMessage(plugin.brandedMessage("Commands:"));
         sender.sendMessage(plugin.brandedMessage("/frpg boss list"));
-        sender.sendMessage(plugin.brandedMessage("/frpg boss spawn <id>  (astronomer teleports you to frpg_observatory)"));
+        sender.sendMessage(plugin.brandedMessage("/frpg boss spawn <id>  (astronomer builds arena under you)"));
         sender.sendMessage(plugin.brandedMessage("/frpg boss stop"));
         sender.sendMessage(plugin.brandedMessage("/frpg reload"));
     }

@@ -3,7 +3,11 @@ package dev.freakingrpg.boss.astronomer.attacks;
 import dev.freakingrpg.boss.AbstractBossAttack;
 import dev.freakingrpg.boss.BossContext;
 import dev.freakingrpg.boss.TelegraphHelper;
-import dev.freakingrpg.vfx.effects.RockShockwaveEffect;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
@@ -38,7 +42,7 @@ public final class CelestialShockwaveAttack extends AbstractBossAttack {
         int segment = (int) (activeRadius * 2);
         if (segment != lastSegment) {
             lastSegment = segment;
-            RockShockwaveEffect.spawnPulse(context.plugin(), center, activeRadius, 18);
+            spawnShockwaveRing(center, activeRadius);
         }
 
         for (Player player : context.playersInArena()) {
@@ -47,5 +51,22 @@ public final class CelestialShockwaveAttack extends AbstractBossAttack {
             }
         }
         center.getWorld().spawnParticle(Particle.GLOW, center, 8, activeRadius * 0.2, 0.2, activeRadius * 0.2, 0.01);
+    }
+
+    private static void spawnShockwaveRing(Location center, double radius) {
+        for (int i = 0; i < 24; i++) {
+            double angle = (Math.PI * 2 * i) / 24;
+            center.getWorld().spawnParticle(
+                Particle.CRIT,
+                center.getX() + Math.cos(angle) * radius,
+                center.getY() + 0.1,
+                center.getZ() + Math.sin(angle) * radius,
+                3,
+                0.1,
+                0.1,
+                0.1,
+                0.02
+            );
+        }
     }
 }

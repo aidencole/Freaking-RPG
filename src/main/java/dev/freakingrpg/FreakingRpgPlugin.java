@@ -41,7 +41,7 @@ public final class FreakingRpgPlugin extends JavaPlugin {
             getLogger().severe("Command /frpg is missing from plugin.yml.");
         }
 
-        getLogger().info("Freaking RPG enabled (observatory chunk sync + arena floor). Version: " + getDescription().getVersion());
+        getLogger().info("Freaking RPG enabled (overworld observatory arena, no ring rotation). Version: " + getDescription().getVersion());
     }
 
     @Override

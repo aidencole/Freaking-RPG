@@ -6,3 +6,7 @@ debug: false
 bosses:
   colossus_drill:
     enabled: true
+  astronomer:
+    enabled: true
+    # Arena builds as real blocks under the player in their current world.
+    # Ring rotation / moving floor is disabled until chunk sync is reliable.

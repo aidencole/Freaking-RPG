@@ -1,151 +1,115 @@
 # Freaking RPG
 
-A Paper plugin for building a full-fledged RPG in Minecraft using plugins and datapacks.
+A full-fledged Paper **26.2** RPG plugin — classes, magic, procedural dungeons, loot, custom mobs, NPCs, quests, cutscenes, custom UIs, and AAA-style boss fights.
 
-Targets **Minecraft 26.2** on **Paper** with **Java 25**.
-
-## Quick setup (Windows)
-
-Same layout as Breach: the project lives in `Projects\Freaking-RPG` on your PC.
-
-This repo is **private**, so the `irm https://raw.githubusercontent.com/...` one-liner from Breach returns 404. Clone first, then run the setup script:
-
-```powershell
-$project = "$env:USERPROFILE\Projects\Freaking-RPG"
-if (-not (Test-Path "$project\.git")) {
-    gh repo clone aidencole/Freaking-RPG $project
-}
-& "$project\scripts\setup-dev.ps1"
-```
-
-No `gh`? Use Git instead (you must be logged into GitHub on this PC):
-
-```powershell
-$project = "$env:USERPROFILE\Projects\Freaking-RPG"
-if (-not (Test-Path "$project\.git")) {
-    git clone https://github.com/aidencole/Freaking-RPG.git $project
-}
-& "$project\scripts\setup-dev.ps1"
-```
-
-Already cloned? Just run the setup script from the repo:
+## Quick start
 
 ```powershell
 cd $env:USERPROFILE\Projects\Freaking-RPG
-git pull origin main
-.\scripts\setup-dev.ps1
+git pull
+.\gradlew.bat clean build runServer
 ```
 
-The script installs JDK 25 if needed, updates the repo, downloads Gradle dependencies, and prints IntelliJ open steps.
+In-game: `/op YourName`, then `/frpg menu`
 
-You do **not** need to create an IntelliJ project manually — open the cloned folder and Gradle import handles the rest.
+## What's in the box
 
-## Requirements
+| System | Description |
+|--------|-------------|
+| **Main Menu** | Wynncraft-style GUI — class, spells, quests, dungeons, stats |
+| **4 Classes** | Warrior, Mage, Archer, Assassin — unique stats + spell pools |
+| **Magic** | 10 spells with mana, cooldowns, level requirements |
+| **Custom Weapons** | Procedural loot (Common → Legendary) with class abilities |
+| **Dungeons** | Procedural room-and-corridor generation, 3 themes |
+| **Custom Mobs** | Shadow Stalker, Cavern Brute, Arcane Wisp, Dungeon Guardian |
+| **NPCs** | Dialog trees — Guide Elena, Merchant Borin, Quest Master Theron |
+| **Quests** | Kill objectives, XP rewards, quest journal UI |
+| **Cutscenes** | Title-sequence intros on class selection |
+| **Bosses** | Colossus Drill + The Astronomer (5-phase encounter) |
 
-- JDK 25
-- IntelliJ IDEA 2026.2 (recommended)
-- [Minecraft Development](https://plugins.jetbrains.com/plugin/8327-minecraft-development) IntelliJ plugin (optional but helpful)
+## Commands
 
-## Open in IntelliJ
-
-1. Run the setup script above, or clone this repo to `Projects\Freaking-RPG`.
-2. In IntelliJ: **File → Open** → select that folder (the one containing `build.gradle.kts`).
-3. Trust the project and wait for Gradle sync.
-4. Set the project SDK to **JDK 25** if it is not detected automatically.
-5. Use the **runServer** Gradle task to launch a local Paper test server with the plugin loaded.
-
-## Build
-
-```bash
-./gradlew build
+```
+/frpg menu                    — Open the main RPG menu
+/frpg dungeon <crypt|cavern|arcane>
+/frpg spell <spell_id>        — Cast a spell directly
+/frpg hub                     — Spawn hub NPCs (admin)
+/frpg boss list|spawn|stop    — Boss testing (op)
+/frpg reload                  — Reload config (admin)
 ```
 
-The plugin JAR is written to `build/libs/FreakingRPG-0.1.0-SNAPSHOT.jar`.
+## Classes & spells
 
-## Run locally
+| Class | Spells |
+|-------|--------|
+| **Warrior** | Shield Bash, War Cry |
+| **Mage** | Fireball, Arcane Bolt, Frost Nova, Meteor |
+| **Archer** | Arrow Volley, Piercing Shot |
+| **Assassin** | Shadow Step, Poison Blade |
 
-```bash
-./gradlew runServer
+Weapons from loot have a **right-click class ability** tied to your class.
+
+## Dungeons
+
+Three procedurally generated themes:
+
+- **Crypt of the Fallen** — deepslate bricks, soul lanterns
+- **Crystal Cavern** — amethyst, dripstone
+- **Arcane Sanctum** — purpur, end rods
+
+Each dungeon has 6–9 connected rooms (spawn, normal, treasure, decoration, boss) with themed walls/floors, corridor connections, decorations, and custom mob spawns.
+
+## NPCs & quests
+
+```
+/frpg hub
 ```
 
-First run downloads Paper; later runs reuse the cached server in `run/`.
+Spawns three NPCs. Right-click to talk:
 
-## Install on a server
+- **Guide Elena** — tutorial dialog, opens main menu
+- **Merchant Borin** — shop dialog (expansion-ready)
+- **Quest Master Theron** — gives "Crypt Cleansing" (kill 10 dungeon mobs)
 
-1. Download [Paper 26.2](https://papermc.io/downloads/paper) (or 26.1.x for production).
-2. Copy the built JAR into the server's `plugins/` folder.
-3. Start the server and run `/frpg help`.
-
-## Test your first boss
-
-The best place to start is the **boss combat framework** — telegraphed attacks, semi-predictable patterns, phase shifts, and punish windows during recovery (Mario / dragon-boss style).
-
-1. Start the dev server: `./gradlew clean build runServer` (accept EULA in `run/eula.txt` if needed).
-2. Join the server, make yourself op: `/op YourName`
-3. Spawn the demo boss at your feet:
+## Boss fights
 
 ```
 /frpg boss spawn colossus_drill
-```
-
-4. **Watch the boss bar title** — it tells you which attack is telegraphing.
-5. **Dodge the ground tells** — red rings, flame lanes, spirals.
-6. **Punish during recovery** — boss takes bonus damage after each attack finishes.
-7. At **60% HP** the boss enters an enraged phase with a faster, nastier pattern.
-8. Clean up with `/frpg boss stop`.
-
-### The Astronomer (work in progress)
-
-Celestial guardian encounter — arena-as-boss with rotating rings and gravity shifts.
-
-```
 /frpg boss spawn astronomer
 ```
 
-After `git pull`, always **`.\gradlew.bat clean build runServer`** so `run/plugins` gets the latest JAR. On enable the console should log `overworld observatory arena, no ring rotation`.
-
-This **builds a circular observatory platform** (quartz / deepslate / polished deepslate rings + sea lanterns + telescope) **under you in your current world**. Stand on flat ground or grass — the arena replaces blocks in a 36-block radius. Ring rotation is disabled for now.
-
-If spawn fails, check the server console; HP is capped at **1024** (Minecraft limit).
-
-| Phase | HP | What changes |
-|-------|-----|----------------|
-| Equilibrium | 100–80% | Greatsword, shockwave, constellation lasers |
-| Gravity Rotation | 80–60% | Sideways/inverted gravity telegraphs; solar beam + orbital pull |
-| Fractured Floor | 60–35% | Three rings spin independently; eclipse + planetfall |
-| Celestial Orrery | 35–12% | Sky constellation attacks; telescope arena lights up |
-| Unbound Cosmos | 12–0% | Random gravity every 15s; all attacks |
-
-**Core systems:** `GravityField` (Inception-style pulls), `ObservatoryArena`, 8 bespoke attacks. Ring rotation is disabled until arena sync is solid.
-
-Dev arena is **36 blocks** radius (production target ~120 blocks / 400 ft). ModelEngine body still TBD — currently an Illusioner placeholder at 2.2× scale.
-
-### How the framework works
-
-```
-src/main/java/dev/freakingrpg/boss/       # Fight choreography (patterns, phases, telegraphs)
-src/main/java/dev/freakingrpg/vfx/        # BlockDisplay debris, shockwaves, ground cracks
-src/main/java/dev/freakingrpg/presentation/  # ModelEngine hooks for models + emotes (when installed)
-```
-
-**AAA stack (target):** Freaking RPG = brain · ModelEngine = boss/player body · BlockDisplay = world destruction/VFX · resource pack = item visuals.
-
-Shockwave and leap slam now spawn **rock BlockDisplays** that arc outward (not just particles). Install **ModelEngine** on the dev server when you have Blockbench models ready.
+The Astronomer builds an observatory arena under you in the overworld.
 
 ## Project layout
 
 ```
 src/main/java/dev/freakingrpg/
-  FreakingRpgPlugin.java    # Plugin entry point
-  core/                     # Commands
-  boss/                     # Boss combat framework
-src/main/resources/
-  plugin.yml
-  config.yml
-scripts/
-  setup-dev.ps1             # One-shot Windows dev setup
+  player/       — Profiles, classes, XP, mana, persistence
+  magic/        — Spell system + per-class implementations
+  item/         — Rarity tiers, procedural loot generation
+  mob/          — Custom mob types + spawner
+  dungeon/      — Procedural generator, themes, instances
+  npc/          — Dialog trees + NPC manager
+  quest/        — Quest definitions + progress tracking
+  ui/           — Main menu, spell book, dungeon portal, dialogs
+  cinematic/    — Cutscene player
+  boss/         — Boss combat framework + Astronomer + Colossus
+  vfx/          — BlockDisplay effects
+  listener/     — Combat, menus, join flow, mana regen
 ```
 
-## License
+## Stack
 
-All Rights Reserved.
+- **Paper 26.2** / Java 25
+- **Adventure API** for all text, boss bars, titles
+- **BlockDisplay** for VFX (boss fights)
+- **ModelEngine** hooks stubbed — install separately for custom models
+
+## Roadmap
+
+- [ ] Skill trees & skill point spending
+- [ ] Merchant buy/sell economy
+- [ ] More dungeon themes + mini-bosses per room
+- [ ] Party system for dungeons
+- [ ] Resource pack integration for custom item models
+- [ ] ModelEngine boss bodies

@@ -2,13 +2,13 @@ name: FreakingRPG
 version: '${version}'
 main: dev.freakingrpg.FreakingRpgPlugin
 api-version: '26.2'
-description: A full-fledged RPG experience built on Paper plugins and datapacks.
+description: A full-fledged RPG experience — classes, magic, dungeons, loot, NPCs, quests, and bosses.
 authors: [Freaking RPG Team]
 
 commands:
   frpg:
     description: Main command for Freaking RPG.
-    usage: /frpg [help|boss|reload]
+    usage: /frpg [menu|dungeon|spell|boss|hub|reload]
     permission: freakingrpg.command.frpg
 
 permissions:
@@ -19,5 +19,5 @@ permissions:
     description: Allows spawning and stopping test bosses.
     default: op
   freakingrpg.admin:
-    description: Allows admin actions like reload.
+    description: Allows admin actions like reload and hub spawn.
     default: op

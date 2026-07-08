@@ -1,12 +1,28 @@
-# Freaking RPG core configuration
+# Freaking RPG — full RPG configuration
 
 debug: false
 
-# Boss combat tuning (future expansion)
+player:
+  show-menu-on-first-join: true
+  mana-regen-ticks: 40
+
 bosses:
   colossus_drill:
     enabled: true
   astronomer:
     enabled: true
-    # Arena builds as real blocks under the player in their current world.
-    # Ring rotation / moving floor is disabled until chunk sync is reliable.
+
+dungeons:
+  min-rooms: 6
+  max-rooms: 9
+  base-y: 80
+
+classes:
+  warrior:
+    enabled: true
+  mage:
+    enabled: true
+  archer:
+    enabled: true
+  assassin:
+    enabled: true

@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "dev.freakingrpg"
-version = "0.1.0-SNAPSHOT"
+version = "0.2.0-SNAPSHOT"
 
 val paperVersion: String by project
 
